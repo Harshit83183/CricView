@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Crickiii"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3e2f4fb-cc97-4e43-ac91-2770daaf451a"
+  }
+}
