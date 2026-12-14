@@ -1,0 +1,20 @@
+relationship 69fbc98d-346f-4c40-6587-3a5ce1dd2d96
+	fromColumn: DELIVERIES.SEASON
+	toColumn: DimSeason.Season
+
+relationship 7ccc96e9-27b1-3db0-a7c4-b4f9f271478f
+	fromColumn: BOWLING_STATS.SEASON
+	toColumn: DimSeason.Season
+
+relationship f48e5938-d228-2777-b923-abf9e13bb205
+	fromColumn: BATTING_STATS.PLAYER
+	toColumn: DimPlayer.Player
+
+relationship c3908735-d42d-5f16-7af5-24140e2855e2
+	fromColumn: BOWLING_STATS.PLAYER
+	toColumn: DimPlayer.Player
+
+relationship 8f83ba8c-b464-2f14-b088-01d73beb045c
+	fromColumn: BATTING_STATS.SEASON
+	toColumn: DimSeason.Season
+
