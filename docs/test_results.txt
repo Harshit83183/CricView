@@ -1,0 +1,8 @@
+test_missing (test_build.Tests.test_missing) ... ok
+test_notout (test_build.Tests.test_notout) ... ok
+test_ties (test_build.Tests.test_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
