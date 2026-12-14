@@ -1,0 +1,14 @@
+table ComparePlayerB
+	lineageTag: 21ceee56-3227-4c6b-b698-7cd4b5c6d662
+
+	column Player
+		dataType: string
+		lineageTag: d16c89a6-a0dc-4426-b212-48dca101f3c3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Player]
+
+	partition ComparePlayerB = calculated
+		mode: import
+		source = SELECTCOLUMNS(DimPlayer, "Player", DimPlayer[Player])
+
