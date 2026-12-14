@@ -5,6 +5,11 @@
 ![PowerBI](https://img.shields.io/badge/PowerBI-Dashboard-yellow)
 ![IPL](https://img.shields.io/badge/IPL-2008--2025-orange)
 
+
+## Actual Power BI Dashboard
+
+![CricView Dashboard](docs/screenshots/01_overview.png)
+
 ## Project Overview
 
 CricView is an advanced IPL analytics platform integrating Python,
@@ -284,10 +289,6 @@ dashboard configuration and project integration.
 
 AI-generated suggestions require human review and validation.
 
-## Demonstration Video
-
-Demo video link will be added before final submission.
-
 ## Author
 
 Harshit Tiwari
@@ -329,5 +330,4 @@ The listed licence was checked using indexed metadata.
 Exact downloaded file version and checksums have not
 been independently verified.
 
-## Actual Dashboard Screenshots
 
