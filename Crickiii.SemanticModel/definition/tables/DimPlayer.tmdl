@@ -1,0 +1,33 @@
+table DimPlayer
+	lineageTag: 974ad3f6-7952-4ac6-b583-d67b1cdd6fd8
+
+	column Player
+		lineageTag: 508aef95-81ff-488b-b4e5-57d78206b88c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Player]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimPlayer = calculated
+		mode: import
+		source =
+				
+				FILTER(
+				    DISTINCT(
+				        UNION(
+				            SELECTCOLUMNS(
+				                BATTING_STATS,
+				                "Player", BATTING_STATS[PLAYER]
+				            ),
+				            SELECTCOLUMNS(
+				                BOWLING_STATS,
+				                "Player", BOWLING_STATS[PLAYER]
+				            )
+				        )
+				    ),
+				    NOT ISBLANK([Player])
+				)
+
+	annotation PBI_Id = 0e446f7e664d4561971aed4196eb3390
+
