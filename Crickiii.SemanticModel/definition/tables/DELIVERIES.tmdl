@@ -1,0 +1,190 @@
+table DELIVERIES
+	lineageTag: 795d447e-5d12-496a-a903-a22050e39289
+
+	column MATCH_ID
+		dataType: double
+		lineageTag: 2f57237a-b267-4e6e-bcc4-de9f8752f8d5
+		summarizeBy: count
+		sourceColumn: MATCH_ID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SEASON
+		dataType: int64
+		lineageTag: bc467ec7-f36a-45e1-9aa4-85cb26764e45
+		summarizeBy: none
+		sourceColumn: SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column INNING
+		dataType: double
+		lineageTag: 0d734d62-607e-4adb-bd8d-95479e538bac
+		summarizeBy: sum
+		sourceColumn: INNING
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OVER_NO
+		dataType: double
+		lineageTag: 7e7892d8-a803-4802-83f4-4c3267adc413
+		summarizeBy: sum
+		sourceColumn: OVER_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BALL
+		dataType: double
+		lineageTag: ffc93f32-eef5-4af0-91ea-6c678ec5992b
+		summarizeBy: sum
+		sourceColumn: BALL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BATSMAN
+		dataType: string
+		lineageTag: 98af9026-081a-44a8-a27b-0320443b5191
+		summarizeBy: none
+		sourceColumn: BATSMAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOWLER
+		dataType: string
+		lineageTag: 2c274dd8-3199-4a92-b2db-5868f6bff997
+		summarizeBy: none
+		sourceColumn: BOWLER
+
+		annotation SummarizationSetBy = Automatic
+
+	column BATTING_TEAM
+		dataType: string
+		lineageTag: d86e8b13-90d8-4cec-a185-9dc2573d745d
+		summarizeBy: none
+		sourceColumn: BATTING_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column BOWLING_TEAM
+		dataType: string
+		lineageTag: 69cd74b2-4a7d-4666-8676-23a713c46807
+		summarizeBy: none
+		sourceColumn: BOWLING_TEAM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAYER_DISMISSED
+		dataType: string
+		lineageTag: 7f9fd03f-3d25-486d-abe5-e763cbec591e
+		summarizeBy: none
+		sourceColumn: PLAYER_DISMISSED
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUNS
+		dataType: double
+		lineageTag: 6faf249a-55e0-44e0-9c3f-229e1c3f18ca
+		summarizeBy: sum
+		sourceColumn: RUNS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TOTAL
+		dataType: double
+		lineageTag: 2e3f6277-d70f-4d24-a8fd-f5b3092e5c67
+		summarizeBy: sum
+		sourceColumn: TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FACED
+		dataType: double
+		lineageTag: 1dd02c66-aabc-4b69-8732-5f2df42eab1a
+		summarizeBy: sum
+		sourceColumn: FACED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LEGAL
+		dataType: double
+		lineageTag: 26c4fd7b-5cc0-4589-8f88-ea1da45e0eb4
+		summarizeBy: sum
+		sourceColumn: LEGAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OUTS
+		dataType: double
+		lineageTag: e49adbd5-66bc-4f44-a44d-6811df0adde4
+		summarizeBy: sum
+		sourceColumn: OUTS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WICKET
+		dataType: double
+		lineageTag: e2877d63-1659-4fd7-8dbf-516e195479ec
+		summarizeBy: sum
+		sourceColumn: WICKET
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CONCEDED
+		dataType: double
+		lineageTag: cd65b343-150d-4750-aa96-df30154b2f90
+		summarizeBy: sum
+		sourceColumn: CONCEDED
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MISSING
+		dataType: double
+		lineageTag: b4dff690-cb61-436b-9c73-80864b3329a6
+		summarizeBy: sum
+		sourceColumn: MISSING
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Franchise = SWITCH(DELIVERIES[BATTING_TEAM], "Delhi Daredevils", "Delhi Capitals", "Kings XI Punjab", "Punjab Kings", "Royal Challengers Bangalore", "Royal Challengers Bengaluru", "Rising Pune Supergiants", "Rising Pune Supergiant", DELIVERIES[BATTING_TEAM])
+		dataType: string
+		lineageTag: e5aea071-f83e-4f36-87af-cfd67cc95a88
+		summarizeBy: none
+
+	partition DELIVERIES = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1521/FREEPDB1", [HierarchicalNavigation=true]),
+				    CRICKIII = Source{[Schema="CRICKIII"]}[Data],
+				    DELIVERIES1 = CRICKIII{[Name="DELIVERIES"]}[Data]
+				in
+				    Table.TransformColumnTypes(DELIVERIES1,{{"SEASON", Int64.Type}})
+
+	annotation PBI_ResultType = Table
+
