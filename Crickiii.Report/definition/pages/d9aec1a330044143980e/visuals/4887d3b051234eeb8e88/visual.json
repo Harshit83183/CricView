@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "4887d3b051234eeb8e88",
+  "position": {
+    "x": 800,
+    "y": 395,
+    "z": 119,
+    "height": 560,
+    "width": 770,
+    "tabOrder": 119
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimPlayer"
+                    }
+                  },
+                  "Property": "Player"
+                }
+              },
+              "queryRef": "DimPlayer.Player",
+              "nativeQueryRef": "Player",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BATTING_STATS"
+                    }
+                  },
+                  "Property": "Total Wickets"
+                }
+              },
+              "queryRef": "BATTING_STATS.Total Wickets",
+              "nativeQueryRef": "Total Wickets"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BATTING_STATS"
+                    }
+                  },
+                  "Property": "Bowling Economy"
+                }
+              },
+              "queryRef": "BATTING_STATS.Bowling Economy",
+              "nativeQueryRef": "Bowling Economy",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "BATTING_STATS"
+                    }
+                  },
+                  "Property": "Bowling Average"
+                }
+              },
+              "queryRef": "BATTING_STATS.Bowling Average",
+              "nativeQueryRef": "Bowling Average"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bowling efficiency | economy vs average'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
