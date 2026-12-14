@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Crickiii"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1408c0d0-3526-41a5-b8e3-a87af507137b"
+  }
+}
