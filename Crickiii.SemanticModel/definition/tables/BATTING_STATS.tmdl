@@ -1,0 +1,351 @@
+table BATTING_STATS
+	lineageTag: 48c3ce10-6d6e-490e-91ac-a23a9c84daa3
+
+	measure 'A Portrait' = SWITCH(SELECTEDVALUE(ComparePlayerA[Player]), "V Kohli", "https://upload.wikimedia.org/wikipedia/commons/1/15/Virat_Kohli_portrait.jpg", "RG Sharma", "https://upload.wikimedia.org/wikipedia/commons/4/43/Rohit_Sharma.jpg", "YS Chahal", "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuzvendra_Chahal.jpg", "SE Marsh", "https://upload.wikimedia.org/wikipedia/commons/2/27/Shaun_Marsh.jpg", BLANK())
+		lineageTag: 4f415186-ee15-43d0-8502-4e43c23f722d
+		dataCategory: ImageUrl
+
+	measure 'B Portrait' = SWITCH(SELECTEDVALUE(ComparePlayerB[Player]), "V Kohli", "https://upload.wikimedia.org/wikipedia/commons/1/15/Virat_Kohli_portrait.jpg", "RG Sharma", "https://upload.wikimedia.org/wikipedia/commons/4/43/Rohit_Sharma.jpg", "YS Chahal", "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuzvendra_Chahal.jpg", "SE Marsh", "https://upload.wikimedia.org/wikipedia/commons/2/27/Shaun_Marsh.jpg", BLANK())
+		lineageTag: 8ff9a543-4ba5-409c-9919-6d619d2ab586
+		dataCategory: ImageUrl
+
+	measure 'Profile Portrait' = SWITCH(SELECTEDVALUE(DimPlayer[Player]), "V Kohli", "https://upload.wikimedia.org/wikipedia/commons/1/15/Virat_Kohli_portrait.jpg", "RG Sharma", "https://upload.wikimedia.org/wikipedia/commons/4/43/Rohit_Sharma.jpg", "YS Chahal", "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuzvendra_Chahal.jpg", "SE Marsh", "https://upload.wikimedia.org/wikipedia/commons/2/27/Shaun_Marsh.jpg", BLANK())
+		lineageTag: 571d935e-eb5c-4fa0-aa4b-60aa9375c6fa
+		dataCategory: ImageUrl
+
+	measure 'Orange Portrait' = SWITCH([Orange Leader], "V Kohli", "https://upload.wikimedia.org/wikipedia/commons/1/15/Virat_Kohli_portrait.jpg", "RG Sharma", "https://upload.wikimedia.org/wikipedia/commons/4/43/Rohit_Sharma.jpg", "YS Chahal", "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuzvendra_Chahal.jpg", "SE Marsh", "https://upload.wikimedia.org/wikipedia/commons/2/27/Shaun_Marsh.jpg", BLANK())
+		lineageTag: 36f8e69d-22e3-4939-aad5-3d8de5d4a6f7
+		dataCategory: ImageUrl
+
+	measure 'Purple Portrait' = SWITCH([Purple Leader], "V Kohli", "https://upload.wikimedia.org/wikipedia/commons/1/15/Virat_Kohli_portrait.jpg", "RG Sharma", "https://upload.wikimedia.org/wikipedia/commons/4/43/Rohit_Sharma.jpg", "YS Chahal", "https://upload.wikimedia.org/wikipedia/commons/d/da/Yuzvendra_Chahal.jpg", "SE Marsh", "https://upload.wikimedia.org/wikipedia/commons/2/27/Shaun_Marsh.jpg", BLANK())
+		lineageTag: 2a121ff0-555f-474a-b9f9-03bd58953ef3
+		dataCategory: ImageUrl
+
+	measure 'Delivery Count Display' = FORMAT([Total Deliveries], "#,0")
+		lineageTag: 430535c0-4b6a-4a67-801a-c51940eb66ba
+
+	measure 'A Total Runs' = IF(HASONEVALUE(ComparePlayerA[Player]), CALCULATE([Total Runs], TREATAS(VALUES(ComparePlayerA[Player]), DimPlayer[Player])))
+		formatString: #,0
+		lineageTag: 7e838480-b558-4d03-8f03-2c5a2f2d7381
+
+	measure 'A Total Wickets' = IF(HASONEVALUE(ComparePlayerA[Player]), CALCULATE([Total Wickets], TREATAS(VALUES(ComparePlayerA[Player]), DimPlayer[Player])))
+		formatString: #,0
+		lineageTag: 31ef854b-5b3b-46c7-bcff-9e568bd4c30f
+
+	measure 'A Batting Average' = IF(HASONEVALUE(ComparePlayerA[Player]), CALCULATE([Batting Average], TREATAS(VALUES(ComparePlayerA[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: 191c9eb8-7231-4bc3-b901-058a53319cb7
+
+	measure 'A Batting Strike Rate' = IF(HASONEVALUE(ComparePlayerA[Player]), CALCULATE([Batting Strike Rate], TREATAS(VALUES(ComparePlayerA[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: e33173c2-c229-47b5-8f80-65ceff3fb08c
+
+	measure 'A Bowling Economy' = IF(HASONEVALUE(ComparePlayerA[Player]), CALCULATE([Bowling Economy], TREATAS(VALUES(ComparePlayerA[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: a7a52f49-3b6d-45c0-b246-fcfb5e336287
+
+	measure 'B Total Runs' = IF(HASONEVALUE(ComparePlayerB[Player]), CALCULATE([Total Runs], TREATAS(VALUES(ComparePlayerB[Player]), DimPlayer[Player])))
+		formatString: #,0
+		lineageTag: 8fb4d8fd-f67a-4ba5-aabd-3946230aaf46
+
+	measure 'B Total Wickets' = IF(HASONEVALUE(ComparePlayerB[Player]), CALCULATE([Total Wickets], TREATAS(VALUES(ComparePlayerB[Player]), DimPlayer[Player])))
+		formatString: #,0
+		lineageTag: 0410ed55-eb46-4d2b-9fc3-58e251639e39
+
+	measure 'B Batting Average' = IF(HASONEVALUE(ComparePlayerB[Player]), CALCULATE([Batting Average], TREATAS(VALUES(ComparePlayerB[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: 46adec57-4b7b-458c-a26c-23c5d1a4c9ef
+
+	measure 'B Batting Strike Rate' = IF(HASONEVALUE(ComparePlayerB[Player]), CALCULATE([Batting Strike Rate], TREATAS(VALUES(ComparePlayerB[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: aabc4052-3c08-41cc-95de-2c424f916128
+
+	measure 'B Bowling Economy' = IF(HASONEVALUE(ComparePlayerB[Player]), CALCULATE([Bowling Economy], TREATAS(VALUES(ComparePlayerB[Player]), DimPlayer[Player])))
+		formatString: 0.00
+		lineageTag: b5b46c0d-dbfa-4b14-8cb7-b335c809e851
+
+	measure 'Top 10 Total Runs' = VAR CurrentPlayer = SELECTEDVALUE(DimPlayer[Player]) VAR Leaders = TOPN(10, FILTER(ADDCOLUMNS(ALLSELECTED(DimPlayer[Player]), "Score", CALCULATE([Total Runs])), [Score] > 0), [Score], DESC, DimPlayer[Player], ASC) RETURN IF(CONTAINS(Leaders, DimPlayer[Player], CurrentPlayer), [Total Runs])
+		formatString: #,0
+		lineageTag: a33364cb-4073-441a-ab5b-0021688fb938
+
+	measure 'Top 10 Total Wickets' = VAR CurrentPlayer = SELECTEDVALUE(DimPlayer[Player]) VAR Leaders = TOPN(10, FILTER(ADDCOLUMNS(ALLSELECTED(DimPlayer[Player]), "Score", CALCULATE([Total Wickets])), [Score] > 0), [Score], DESC, DimPlayer[Player], ASC) RETURN IF(CONTAINS(Leaders, DimPlayer[Player], CurrentPlayer), [Total Wickets])
+		formatString: #,0
+		lineageTag: 49fc29cc-cab6-45e7-9959-7d9aeb1a1380
+
+	measure 'Total Matches' =
+			
+			DISTINCTCOUNT(DELIVERIES[MATCH_ID])
+		formatString: #,0
+		lineageTag: fdb4ed25-a11f-499d-9a70-d3161cfba84f
+
+	measure 'Total Fifties' =
+			
+			CALCULATE(
+			    COUNTROWS(
+			        FILTER(
+			            SUMMARIZE(
+			                DELIVERIES,
+			                DELIVERIES[MATCH_ID],
+			                DELIVERIES[INNING],
+			                DELIVERIES[BATSMAN],
+			                "InningsRuns", SUM(DELIVERIES[RUNS])
+			            ),
+			            [InningsRuns] >= 50 &&
+			            [InningsRuns] < 100
+			        )
+			    ),
+			    TREATAS(
+			        VALUES(DimPlayer[Player]),
+			        DELIVERIES[BATSMAN]
+			    )
+			)
+		lineageTag: 9d5d58ae-861f-4227-bed3-b497e6e23538
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Seasons' = DISTINCTCOUNT(DELIVERIES[SEASON])
+		formatString: #,0
+		lineageTag: b8851b52-e413-408f-8e94-e712f65959fa
+
+	measure 'Total Deliveries' = COUNTROWS(DELIVERIES)
+		formatString: #,0
+		lineageTag: 706d9d14-112c-41ae-b8bc-d79bab97abf1
+
+	measure 'Total Players' = COUNTROWS(FILTER(DimPlayer, CALCULATE(COUNTROWS(BATTING_STATS))+CALCULATE(COUNTROWS(BOWLING_STATS))>0))
+		formatString: #,0
+		lineageTag: acdd4b08-0da6-4c8e-b8dc-d727acd8ba57
+
+	measure 'Total Runs' = SUM(BATTING_STATS[RUNS])
+		formatString: #,0
+		lineageTag: cf85b317-4e97-4ab4-85cd-4576dabfb63d
+
+	measure 'Total Wickets' = SUM(BOWLING_STATS[WICKETS])
+		formatString: #,0
+		lineageTag: e6234441-3a63-481e-b552-72f244aad5ca
+
+	measure 'Total Balls Faced' = SUM(BATTING_STATS[BALLS])
+		formatString: #,0
+		lineageTag: 8a484fa2-ae77-4bce-8cd0-badd3cf3561d
+
+	measure 'Total Dismissals' = SUM(BATTING_STATS[DISMISSALS])
+		formatString: #,0
+		lineageTag: a848bf9e-bf95-4c42-a43e-ded504f8b21f
+
+	measure 'Batting Average' = DIVIDE([Total Runs],[Total Dismissals])
+		formatString: 0.00
+		lineageTag: 160e6fd3-d7ee-4b70-8c2d-30ec17f07326
+
+	measure 'Batting Strike Rate' = IF(CALCULATE(MAX(DELIVERIES[MISSING]),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BATSMAN]))=0,DIVIDE(100*[Total Runs],[Total Balls Faced]))
+		formatString: 0.00
+		lineageTag: 4c43722e-8531-4a28-9290-eae790ca71b8
+
+	measure 'Total Teams' = DISTINCTCOUNT(DELIVERIES[Franchise])
+		formatString: #,0
+		lineageTag: a60926fd-ffdb-40ba-9959-6f0858e58980
+
+	measure 'Total Runs Conceded' = CALCULATE(SUM(DELIVERIES[CONCEDED]),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BOWLER]))
+		formatString: #,0
+		lineageTag: 20452ab7-9907-4591-a92c-a33081b4e132
+
+	measure 'Total Legal Balls' = CALCULATE(SUM(DELIVERIES[LEGAL]),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BOWLER]))
+		formatString: #,0
+		lineageTag: e98474a6-b711-47ab-b283-b87567ad2e57
+
+	measure 'Bowling Average' = CALCULATE(DIVIDE(SUM(DELIVERIES[CONCEDED]),SUM(DELIVERIES[WICKET])),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BOWLER]))
+		formatString: 0.00
+		lineageTag: a4f7993e-e113-404c-9436-cdcf3156b3c3
+
+	measure 'Bowling Economy' = CALCULATE(IF(MAX(DELIVERIES[MISSING])=0,DIVIDE(6*SUM(DELIVERIES[CONCEDED]),SUM(DELIVERIES[LEGAL]))),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BOWLER]))
+		formatString: 0.00
+		lineageTag: d629118e-a594-464e-b6b0-c829b24523d7
+
+	measure 'Bowling Strike Rate' = CALCULATE(IF(MAX(DELIVERIES[MISSING])=0,DIVIDE(SUM(DELIVERIES[LEGAL]),SUM(DELIVERIES[WICKET]))),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BOWLER]))
+		formatString: 0.00
+		lineageTag: 9176a46c-8bfe-4deb-9927-7c7a51ed5b87
+
+	measure 'Total Fours' = CALCULATE(COUNTROWS(DELIVERIES),DELIVERIES[RUNS]=4,TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BATSMAN]))
+		formatString: #,0
+		lineageTag: cba57bf1-5ae4-4363-a1ca-6bee31e9879b
+
+	measure 'Total Sixes' = CALCULATE(COUNTROWS(DELIVERIES),DELIVERIES[RUNS]=6,TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BATSMAN]))
+		formatString: #,0
+		lineageTag: ff0d034b-1536-4753-bd9e-717d690da747
+
+	measure 'Highest Individual Score' = CALCULATE(MAXX(SUMMARIZE(DELIVERIES,DELIVERIES[MATCH_ID],DELIVERIES[INNING],DELIVERIES[BATSMAN],"InningsRuns",SUM(DELIVERIES[RUNS])),[InningsRuns]),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BATSMAN]))
+		formatString: #,0
+		lineageTag: 611e2add-dc2e-42e0-a7af-bff5622f4ba5
+
+	measure 'Total Centuries' = CALCULATE(COUNTROWS(FILTER(SUMMARIZE(DELIVERIES,DELIVERIES[MATCH_ID],DELIVERIES[INNING],DELIVERIES[BATSMAN],"InningsRuns",SUM(DELIVERIES[RUNS])),[InningsRuns]>=100)),TREATAS(VALUES(DimPlayer[Player]),DELIVERIES[BATSMAN]))
+		formatString: #,0
+		lineageTag: 40a103b1-7358-435a-aeac-2c1bce5abc39
+
+	measure 'Orange Leader' = CONCATENATEX(TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Runs])>0),CALCULATE([Total Runs]),DESC,DimPlayer[Player],ASC),DimPlayer[Player],", ")
+		lineageTag: 986ba5ae-b2ca-4c56-8dfd-205a1232ffa6
+
+	measure 'Orange Total Runs' = CALCULATE([Total Runs],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Runs])>0),CALCULATE([Total Runs]),DESC,DimPlayer[Player],ASC))
+		formatString: #,0
+		lineageTag: 97dfcb16-7f1a-44f9-91db-9372efe058af
+
+	measure 'Orange Batting Average' = CALCULATE([Batting Average],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Runs])>0),CALCULATE([Total Runs]),DESC,DimPlayer[Player],ASC))
+		formatString: 0.00
+		lineageTag: 23f3ae14-3285-45ec-9543-23a3fe98dfb9
+
+	measure 'Orange Batting Strike Rate' = CALCULATE([Batting Strike Rate],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Runs])>0),CALCULATE([Total Runs]),DESC,DimPlayer[Player],ASC))
+		formatString: 0.00
+		lineageTag: 57370f68-5fcb-426b-b84d-137ec5ddaa89
+
+	measure 'Purple Leader' = CONCATENATEX(TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Wickets])>0),CALCULATE([Total Wickets]),DESC,DimPlayer[Player],ASC),DimPlayer[Player],", ")
+		lineageTag: 7ab38a17-853b-4f55-baac-0ed6d935b72a
+
+	measure 'Purple Total Wickets' = CALCULATE([Total Wickets],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Wickets])>0),CALCULATE([Total Wickets]),DESC,DimPlayer[Player],ASC))
+		formatString: #,0
+		lineageTag: 2cacdf57-1966-4fc4-a93f-ad1fcf427ece
+
+	measure 'Purple Bowling Average' = CALCULATE([Bowling Average],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Wickets])>0),CALCULATE([Total Wickets]),DESC,DimPlayer[Player],ASC))
+		formatString: 0.00
+		lineageTag: e493c723-3d9c-4e83-87c6-b3cd96821cba
+
+	measure 'Purple Bowling Economy' = CALCULATE([Bowling Economy],TOPN(1,FILTER(ALLSELECTED(DimPlayer[Player]),CALCULATE([Total Wickets])>0),CALCULATE([Total Wickets]),DESC,DimPlayer[Player],ASC))
+		formatString: 0.00
+		lineageTag: 6a3813c7-11af-4fbb-9ef9-d650688b6b39
+
+	measure 'A Selected Player' = SELECTEDVALUE(ComparePlayerA[Player], "Select one player")
+		lineageTag: 3838e8c3-8d04-4b30-b680-65bf32131e74
+
+	measure 'A Total Runs Display' = VAR V = [A Total Runs] VAR Other = [B Total Runs] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "#,0") & "   " & REPT("━", N))
+		lineageTag: 47fd48c5-22d6-4872-8291-a81b1f20a811
+
+	measure 'A Total Wickets Display' = VAR V = [A Total Wickets] VAR Other = [B Total Wickets] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "#,0") & "   " & REPT("━", N))
+		lineageTag: e65121e4-83c7-4ac2-ade1-5a5d95efbd22
+
+	measure 'A Batting Average Display' = VAR V = [A Batting Average] VAR Other = [B Batting Average] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: d611659a-0ddb-40c8-b276-f63a9dfdd238
+
+	measure 'A Batting Strike Rate Display' = VAR V = [A Batting Strike Rate] VAR Other = [B Batting Strike Rate] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: f1c08bdc-73e8-4896-929f-00be5af30df3
+
+	measure 'A Bowling Economy Display' = VAR V = [A Bowling Economy] VAR Other = [B Bowling Economy] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: 3b8a930d-1332-4bec-9d40-d39b273981a5
+
+	measure 'B Selected Player' = SELECTEDVALUE(ComparePlayerB[Player], "Select one player")
+		lineageTag: e2227c0e-b613-4a94-8523-6ab776eff249
+
+	measure 'B Total Runs Display' = VAR V = [B Total Runs] VAR Other = [A Total Runs] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "#,0") & "   " & REPT("━", N))
+		lineageTag: d388bde9-6850-4e58-96bf-f6314d04a6e1
+
+	measure 'B Total Wickets Display' = VAR V = [B Total Wickets] VAR Other = [A Total Wickets] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "#,0") & "   " & REPT("━", N))
+		lineageTag: 545542ad-2761-49fd-bb75-1ce6585f6208
+
+	measure 'B Batting Average Display' = VAR V = [B Batting Average] VAR Other = [A Batting Average] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: c4c731e6-ec7a-4499-82e6-79e173539d00
+
+	measure 'B Batting Strike Rate Display' = VAR V = [B Batting Strike Rate] VAR Other = [A Batting Strike Rate] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: 14734b82-dec1-40b1-81b8-9af8a66f4dfd
+
+	measure 'B Bowling Economy Display' = VAR V = [B Bowling Economy] VAR Other = [A Bowling Economy] VAR N = ROUND(12 * DIVIDE(V, MAX(V, Other), 0), 0) RETURN IF(ISBLANK(V), "—", FORMAT(V, "0.00") & "   " & REPT("━", N))
+		lineageTag: 067f5ac6-0563-4621-9292-2ff2bef35759
+
+	measure 'Runs Exact' = FORMAT([Total Runs], "#,0")
+		lineageTag: 3a1b5a9d-0232-4aa3-b1bf-1c6f0cc0eb99
+
+	measure 'Wickets Exact' = FORMAT([Total Wickets], "#,0")
+		lineageTag: 48e96ed7-5f6b-4c71-9a05-567a0bc50904
+
+	measure 'Runs Per Match' = DIVIDE([Total Runs], [Total Matches])
+		formatString: 0.00
+		lineageTag: 56345fa0-eaae-489a-b805-ef80366e09f5
+
+	column SEASON
+		dataType: int64
+		formatString: 0
+		lineageTag: 952dc23c-a245-44f0-8aa1-61a29b9e165c
+		summarizeBy: none
+		sourceColumn: SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAYER
+		dataType: string
+		lineageTag: dd6a6390-8bd7-4a62-90c2-d39a2941e44e
+		summarizeBy: none
+		sourceColumn: PLAYER
+
+		annotation SummarizationSetBy = Automatic
+
+	column RUNS
+		dataType: double
+		lineageTag: b9336760-0c3e-4923-ab0e-a24ca8ce3022
+		summarizeBy: sum
+		sourceColumn: RUNS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BALLS
+		dataType: double
+		lineageTag: 2c223d54-a5b6-4499-86d1-d290e2f51d76
+		summarizeBy: sum
+		sourceColumn: BALLS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DISMISSALS
+		dataType: double
+		lineageTag: c89ef6a8-94f4-4b76-88ab-7e03c548ff2d
+		summarizeBy: sum
+		sourceColumn: DISMISSALS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AVERAGE
+		dataType: double
+		lineageTag: e406be17-a8f1-4f84-9f4f-278f3715c1ba
+		summarizeBy: sum
+		sourceColumn: AVERAGE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STRIKE_RATE
+		dataType: double
+		lineageTag: 6eae4f29-4c1e-4647-ad62-b6135956227d
+		summarizeBy: sum
+		sourceColumn: STRIKE_RATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RANK_NO
+		dataType: double
+		lineageTag: dba4d93a-1e4f-4fc4-8a1e-1ce9923a7d57
+		summarizeBy: sum
+		sourceColumn: RANK_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BATTING_STATS = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1521/FREEPDB1", [HierarchicalNavigation=true]),
+				    CRICKIII = Source{[Schema="CRICKIII"]}[Data],
+				    BATTING_STATS1 = CRICKIII{[Name="BATTING_STATS"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(BATTING_STATS1,{{"SEASON", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
