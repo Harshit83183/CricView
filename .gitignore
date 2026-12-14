@@ -1,0 +1,15 @@
+﻿data/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+web/data.js
+**/.pbi/
+*.abf
+.venv/
+venv/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
