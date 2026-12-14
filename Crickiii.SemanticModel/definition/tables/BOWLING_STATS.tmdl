@@ -1,0 +1,74 @@
+table BOWLING_STATS
+	lineageTag: 6c7e6651-6a99-4ad7-866b-2375204fd3c8
+
+	column SEASON
+		dataType: int64
+		lineageTag: e98b87dc-4981-4e6e-8ef7-f81f0b43b956
+		summarizeBy: none
+		sourceColumn: SEASON
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLAYER
+		dataType: string
+		lineageTag: 24583615-5464-4dac-92b4-e8f8f0a18917
+		summarizeBy: none
+		sourceColumn: PLAYER
+
+		annotation SummarizationSetBy = Automatic
+
+	column WICKETS
+		dataType: double
+		lineageTag: 79850601-6b42-4a11-8be8-1837a2019a76
+		summarizeBy: sum
+		sourceColumn: WICKETS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AVERAGE
+		dataType: double
+		lineageTag: 2941e3ed-d3fb-4ac9-80df-eced4d7af5ec
+		summarizeBy: sum
+		sourceColumn: AVERAGE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ECONOMY
+		dataType: double
+		lineageTag: b920e077-db0b-48bf-883a-93c3dfc8d27e
+		summarizeBy: sum
+		sourceColumn: ECONOMY
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RANK_NO
+		dataType: double
+		lineageTag: d4df9f00-ae25-4356-adc6-dac4dace3284
+		summarizeBy: sum
+		sourceColumn: RANK_NO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition BOWLING_STATS = m
+		mode: import
+		source =
+				let
+				    Source = Oracle.Database("localhost:1521/FREEPDB1", [HierarchicalNavigation=true]),
+				    CRICKIII = Source{[Schema="CRICKIII"]}[Data],
+				    BOWLING_STATS1 = CRICKIII{[Name="BOWLING_STATS"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(BOWLING_STATS1,{{"SEASON", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
