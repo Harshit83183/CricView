@@ -1,0 +1,11 @@
+{
+  "raw": 278205,
+  "excluded_innings_above_2": 171,
+  "cleaned": 278034,
+  "matches": 1169,
+  "seasons": 18,
+  "missing_ball": 0,
+  "runs": 355084,
+  "wickets": 12625,
+  "raw_duplicate_rows_retained": 3
+}
