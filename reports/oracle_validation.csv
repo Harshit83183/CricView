@@ -1,0 +1,23 @@
+test,python_value,oracle_value,status
+deliveries,278031.0,278031.0,PASS
+matches,1169.0,1169.0,PASS
+seasons,18.0,18.0,PASS
+batting_runs,355082.0,355082.0,PASS
+total_runs,373971.0,373971.0,PASS
+bowler_wickets,12625.0,12625.0,PASS
+balls_faced,268956.0,268956.0,PASS
+legal_balls,267798.0,267798.0,PASS
+batting_average,25.77,25.77,PASS
+strike_rate,132.02,132.02,PASS
+bowling_economy,8.23,8.23,PASS
+Unique delivery IDs,0.0,0.0,PASS
+Missing season references,0.0,0.0,PASS
+Missing match references,0.0,0.0,PASS
+Missing batsman references,0.0,0.0,PASS
+Missing bowler references,0.0,0.0,PASS
+Missing dismissed player references,0.0,0.0,PASS
+Missing batting team references,0.0,0.0,PASS
+Missing bowling team references,0.0,0.0,PASS
+Disabled or unvalidated constraints,0.0,0.0,PASS
+Constraint count P,1.0,1.0,PASS
+Constraint count R,7.0,7.0,PASS

@@ -1,6 +1,8 @@
 {
   "raw deliveries": 278205,
-  "identical rows retained for review": 3,
   "unmatched deliveries": 0,
-  "missing ball": 0
+  "missing ball": 0,
+  "duplicates removed": 3,
+  "missing required fields": 0,
+  "excluded additional innings": 171
 }

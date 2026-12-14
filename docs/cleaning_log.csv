@@ -1,0 +1,5 @@
+check,affected_rows,action
+Exact duplicates,3,Removed
+Additional innings,171,Excluded
+Unmatched match IDs,0,Validated
+Missing required fields,0,Validated

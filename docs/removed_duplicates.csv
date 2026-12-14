@@ -1,0 +1,4 @@
+matchId,inning,over_ball,over,ball,batting_team,bowling_team,batsman,non_striker,bowler,batsman_runs,extras,isWide,isNoBall,Byes,LegByes,Penalty,dismissal_kind,player_dismissed,date
+419152,1,3.1,3,1,Mumbai Indians,Delhi Daredevils,SR Tendulkar,C Madan,PJ Sangwan,1,0,,,,,,,,2010-04-13
+1359536,1,1.1,1,1,Gujarat Titans,Sunrisers Hyderabad,B Sai Sudharsan,Shubman Gill,M Jansen,0,0,,,,,,,,2023-05-15
+1426287,2,16.1,16,1,Punjab Kings,Chennai Super Kings,SM Curran,Shashank Singh,Mustafizur Rahman,1,0,,,,,,,,2024-05-01

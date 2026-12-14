@@ -13,3 +13,13 @@ venv/
 *.log
 Thumbs.db
 .DS_Store
+
+*.bak
+*.tmp
+*.mp4
+*.mkv
+.env
+.env.*
+__pycache__/
+.venv/
+**/.pbi/

@@ -1,0 +1,13 @@
+﻿test_id,feature,status
+PBI01,Overview season slicer,PASS
+PBI02,Batting rankings and filters,PASS
+PBI03,Bowling rankings and filters,PASS
+PBI04,Player profile,PASS
+PBI05,Independent player comparison,PASS
+PBI06,Standardised franchises,PASS
+PBI07,Historical records,PASS
+PBI08,Season trends,PASS
+PBI09,Dashboard navigation,PASS
+PBI10,Player drill-through,PASS
+PBI11,Dynamic player photos,NOT_VERIFIED
+PBI12,Database refresh,PASS
