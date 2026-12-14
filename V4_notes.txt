@@ -1,0 +1,1 @@
+V4: comparison text bars show relative magnitude, not winner; lower economy is better. Player names dynamic. Bowling scatter added using V3 template. Existing four portrait mappings retained. Power BI runtime not tested. Heatmap, drill-through, full photo coverage, official validation and continuous animation not implemented.
