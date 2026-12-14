@@ -1,0 +1,26 @@
+table DimSeason
+	lineageTag: d0c25c39-5225-4a3c-9cbc-86320ae3ce0d
+
+	column Season
+		lineageTag: 1a5ca43d-8ada-4b86-b602-7a98d767602d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Season]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimSeason = calculated
+		mode: import
+		source =
+				
+				DISTINCT(
+				    SELECTCOLUMNS(
+				        DELIVERIES,
+				        "Season", DELIVERIES[SEASON]
+				    )
+				)
+
+	annotation PBI_Id = 4e5b5582b12548cc8af73b2cc2b8334b
+
