@@ -1,4 +1,4 @@
-﻿# CricView - Advanced IPL Performance Analytics Dashboard
+﻿# Crickiii - Advanced IPL Performance Analytics Dashboard
 
 ![Python](https://img.shields.io/badge/Python-Analytics-blue)
 ![Oracle](https://img.shields.io/badge/Oracle-SQL-red)
@@ -6,9 +6,11 @@
 ![IPL](https://img.shields.io/badge/IPL-2008--2025-orange)
 
 
-## Actual Power BI Dashboard
+## Crickiii · Live Dashboard
 
-![CricView Dashboard](docs/screenshots/01_overview.png)
+[![Crickiii homepage showing IPL matches by season and the top 10 batters of 2025](docs/screenshots/crickiii-home.svg)](https://crickiii.vercel.app/)
+
+[Open the interactive dashboard](https://crickiii.vercel.app/)
 
 ## Project Overview
 
